@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Centro de Traumatología y Ortopedia - Especialistas en tratamiento de lesiones musculoesqueléticas">
+    <title>Dr. [Nombre] - Traumatología y Ortopedia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-claro: #E3F2FD;
+            --azul-celeste: #87CEEB;
+            --azul-medio: #4A90E2;
+            --azul-oscuro: #1E3A8A;
+            --azul-rey: #2563EB;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8FAFC;
+            --texto: #1E293B;
+            --verde: #10B981;
+            --plateado: #94A3B8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--texto);
+            background-color: var(--blanco);
+        }
+
+        /* Header y Navegación */
+        header {
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-celeste) 50%, var(--azul-medio) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--azul-oscuro);
+        }
+
+        .logo i {
+            color: var(--azul-rey);
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--azul-oscuro);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--azul-rey);
+            color: var(--blanco);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--blanco);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a:hover::after {
+            width: 80%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--azul-oscuro);
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--azul-oscuro);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--azul-celeste), var(--azul-rey));
+            border-radius: 2px;
+        }
+
+        /* Inicio / Hero */
+        #inicio {
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--blanco) 100%);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            color: var(--azul-oscuro);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: var(--azul-medio);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--azul-rey), var(--azul-oscuro));
+            color: var(--blanco);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+        }
+
+        .hero-image {
+            margin-top: 3rem;
+            animation: fadeIn 1s ease 0.6s backwards;
+        }
+
+        .hero-image i {
+            font-size: 8rem;
+            color: var(--azul-celeste);
+            opacity: 0.8;
+        }
+
+        /* Nosotros */
+        #nosotros {
+            background-color: var(--blanco);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--texto);
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 20px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--azul-claro);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: var(--azul-celeste);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--azul-rey);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--azul-oscuro);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Servicios */
+        #servicios {
+            background-color: var(--gris-claro);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--blanco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .service-header {
+            background: linear-gradient(135deg, var(--azul-medio), var(--azul-rey));
+            color: var(--blanco);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .service-header i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .service-body {
+            padding: 2rem;
+        }
+
+        .service-body p {
+            margin-bottom: 1rem;
+            color: var(--texto);
+        }
+
+        .service-body ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .service-body ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-body ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--verde);
+            font-weight: bold;
+        }
+
+        /* FAQ Section */
+        #faq {
+            background-color: var(--blanco);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            background: linear-gradient(135deg, var(--azul-claro), var(--azul-celeste));
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--azul-oscuro);
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(135deg, var(--azul-celeste), var(--azul-medio));
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: var(--azul-rey);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            background: var(--blanco);
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            color: var(--texto);
+            line-height: 1.8;
+        }
+
+        /* Contacto */
+        #contacto {
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--gris-claro) 100%);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: var(--blanco);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--azul-rey);
+            margin-top: 0.3rem;
+        }
+
+        .contact-item h3 {
+            color: var(--azul-oscuro);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form {
+            background: var(--blanco);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--azul-oscuro);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--azul-claro);
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--azul-rey);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--azul-rey), var(--azul-oscuro));
+            color: var(--blanco);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-rey) 100%);
+            color: var(--blanco);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--azul-celeste);
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--plateado);
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: var(--blanco);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--verde), #059669);
+            color: var(--blanco);
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--plateado);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+            background: linear-gradient(135deg, var(--plateado), var(--verde));
+        }
+
+        /* Estilo especial para el icono de X */
+        .social-icons a.x-icon {
+            font-size: 1.1rem;
+            font-weight: 900;
+        }
+
+        .social-icons a.x-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--plateado);
+            color: var(--plateado);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: linear-gradient(135deg, var(--azul-claro), var(--azul-celeste));
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+                padding: 2rem 0;
+                gap: 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 1.5rem 0;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            #inicio {
+                margin-top: 70px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-bone"></i>
+                <span>Dr. TraumaCare</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#faq">Preguntas Frecuentes</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Inicio -->
+    <section id="inicio">
+        <div class="hero-content">
+            <h1>Centro de Traumatología y Ortopedia</h1>
+            <p>Especialistas en el diagnóstico y tratamiento de lesiones del sistema musculoesquelético. Tecnología de punta y atención personalizada para tu recuperación.</p>
+            <a href="#contacto" class="cta-button">Agendar Cita</a>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-user-md"></i>
+        </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros">
+        <h2>Sobre Nosotros</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Somos un centro médico especializado en traumatología y ortopedia con más de 15 años de experiencia brindando atención de excelencia. Nuestro equipo está conformado por médicos especialistas certificados y personal altamente calificado.</p>
+                <p>Nos dedicamos al diagnóstico, tratamiento y rehabilitación de lesiones y enfermedades del aparato locomotor, utilizando las técnicas más avanzadas y un enfoque integral que prioriza el bienestar del paciente.</p>
+                <p>Contamos con instalaciones modernas equipadas con tecnología de última generación para ofrecer diagnósticos precisos y tratamientos efectivos que garanticen tu pronta recuperación.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Consultorio de Traumatología - Instalaciones modernas con modelos anatómicos y área de espera confortable">
+            </div>
+        </div>
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-certificate"></i>
+                <h3>Personal Certificado</h3>
+                <p>Médicos especialistas con amplia experiencia y certificaciones internacionales</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-microscope"></i>
+                <h3>Tecnología Avanzada</h3>
+                <p>Equipamiento de última generación para diagnóstico y tratamiento</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-heart"></i>
+                <h3>Atención Personalizada</h3>
+                <p>Trato humano y planes de tratamiento adaptados a cada paciente</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <h2>Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fas fa-bone"></i>
+                    <h3>Traumatología Deportiva</h3>
+                </div>
+                <div class="service-body">
+                    <p>Especialistas en lesiones deportivas con protocolos de recuperación acelerada para atletas de todos los niveles.</p>
+                    <ul>
+                        <li>Esguinces y distensiones</li>
+                        <li>Fracturas por estrés</li>
+                        <li>Lesiones de rodilla (LCA, meniscos)</li>
+                        <li>Lesiones de hombro</li>
+                        <li>Rehabilitación deportiva</li>
+                        <li>Prevención de lesiones</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fas fa-procedures"></i>
+                    <h3>Cirugía Ortopédica</h3>
+                </div>
+                <div class="service-body">
+                    <p>Procedimientos quirúrgicos mínimamente invasivos con técnicas de vanguardia para una recuperación más rápida.</p>
+                    <ul>
+                        <li>Artroscopia de rodilla y hombro</li>
+                        <li>Reemplazo de cadera y rodilla</li>
+                        <li>Cirugía de columna</li>
+                        <li>Reparación de fracturas</li>
+                        <li>Cirugía de mano y muñeca</li>
+                        <li>Corrección de deformidades</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fas fa-x-ray"></i>
+                    <h3>Diagnóstico por Imagen</h3>
+                </div>
+                <div class="service-body">
+                    <p>Servicio completo de estudios imagenológicos para un diagnóstico preciso y oportuno de tu lesión.</p>
+                    <ul>
+                        <li>Radiografía digital</li>
+                        <li>Resonancia magnética</li>
+                        <li>Tomografía computarizada</li>
+                        <li>Ultrasonido musculoesquelético</li>
+                        <li>Densitometría ósea</li>
+                        <li>Interpretación especializada</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fas fa-running"></i>
+                    <h3>Rehabilitación Física</h3>
+                </div>
+                <div class="service-body">
+                    <p>Programas de rehabilitación personalizados diseñados para recuperar la funcionalidad y movilidad completa.</p>
+                    <ul>
+                        <li>Fisioterapia especializada</li>
+                        <li>Terapia manual</li>
+                        <li>Ejercicios terapéuticos</li>
+                        <li>Electroterapia</li>
+                        <li>Ultrasonido terapéutico</li>
+                        <li>Reeducación de la marcha</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fas fa-hand-holding-medical"></i>
+                    <h3>Medicina Regenerativa</h3>
+                </div>
+                <div class="service-body">
+                    <p>Tratamientos innovadores que promueven la regeneración natural de tejidos dañados sin cirugía.</p>
+                    <ul>
+                        <li>Plasma rico en plaquetas (PRP)</li>
+                        <li>Células madre</li>
+                        <li>Ácido hialurónico</li>
+                        <li>Prooterapia</li>
+                        <li>Infiltraciones guiadas</li>
+                        <li>Terapia de ozono</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fas fa-child"></i>
+                    <h3>Ortopedia Pediátrica</h3>
+                </div>
+                <div class="service-body">
+                    <p>Atención especializada para niños y adolescentes con trastornos del desarrollo musculoesquelético.</p>
+                    <ul>
+                        <li>Escoliosis infantil</li>
+                        <li>Pie bot / Pie plano</li>
+                        <li>Displasia de cadera</li>
+                        <li>Fracturas infantiles</li>
+                        <li>Parálisis cerebral</li>
+                        <li>Corrección de postura</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <h2>Preguntas Frecuentes</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Cuándo debo acudir a un traumatólogo?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Debes consultar a un traumatólogo si presentas: dolor persistente en huesos, articulaciones o músculos después de una lesión; hinchazón o inflamación que no mejora; limitación en el movimiento de una articulación; deformidad visible después de un golpe; dolor crónico de espalda o cuello; o si has sufrido una fractura. También es recomendable si eres deportista y quieres prevenir lesiones o mejorar tu rendimiento.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Qué es la artroscopia y cuándo se recomienda?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>La artroscopia es un procedimiento quirúrgico mínimamente invasivo que permite visualizar, diagnosticar y tratar problemas dentro de una articulación mediante una pequeña cámara llamada artroscopio. Se recomienda para: reparación de meniscos rotos, reconstrucción del ligamento cruzado anterior (LCA), eliminación de cartílago dañado, reparación del manguito rotador del hombro, extracción de cuerpos libres articulares, y tratamiento de sinovitis. Sus ventajas incluyen menor dolor postoperatorio, recuperación más rápida y cicatrices mínimas.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Cuánto tiempo tarda en sanar una fractura?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>El tiempo de consolidación de una fractura varía según varios factores: tipo de fractura (simple o compleja), hueso afectado, edad del paciente, estado de salud general y si hay complicaciones. En general: fracturas simples en adultos tardan 6-8 semanas, fracturas complejas pueden requerir 3-6 meses, en niños la curación es más rápida (3-6 semanas), y fracturas de huesos grandes como el fémur pueden tardar 4-6 meses. Es fundamental seguir las indicaciones médicas, mantener una buena nutrición rica en calcio y vitamina D, y asistir a todas las sesiones de rehabilitación.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Qué es el plasma rico en plaquetas (PRP) y cómo funciona?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>El PRP es un tratamiento de medicina regenerativa que utiliza las plaquetas de tu propia sangre para acelerar la curación de tejidos lesionados. Funciona así: se extrae una muestra de sangre, se centrifuga para concentrar las plaquetas (que contienen factores de crecimiento), y se inyecta en la zona lesionada. Los factores de crecimiento estimulan la regeneración celular, reducen la inflamación y promueven la formación de nuevo tejido. Es efectivo para: tendinitis crónicas, lesiones musculares, artrosis temprana, lesiones de ligamentos, y heridas que no cicatrizan. Es un tratamiento seguro al ser autólogo (de tu propio cuerpo).</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿La cirugía de reemplazo de rodilla o cadera es dolorosa?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Gracias a los avances en anestesia y técnicas quirúrgicas, el dolor postoperatorio es manejable. Durante la cirugía estarás bajo anestesia (general o raquídea) y no sentirás dolor. Después de la operación: recibirás analgésicos multimodales que combinan diferentes medicamentos para controlar el dolor, se utilizan técnicas de anestesia regional que reducen el dolor por 12-24 horas, y el dolor disminuye significativamente después de los primeros 3-5 días. La mayoría de los pacientes reportan que el dolor postoperatorio es mucho menor que el dolor crónico que tenían antes de la cirugía. La rehabilitación temprana ayuda a recuperar la movilidad rápidamente.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Qué debo hacer inmediatamente después de una lesión deportiva?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Sigue el protocolo RICE (por sus siglas en inglés) durante las primeras 48-72 horas: <strong>Reposo</strong> - Evita usar la zona lesionada para prevenir más daño. <strong>Hielo</strong> - Aplica compresas frías durante 15-20 minutos cada 2-3 horas para reducir inflamación y dolor. <strong>Compresión</strong> - Usa un vendaje elástico para controlar la hinchazón (sin apretar demasiado). <strong>Elevación</strong> - Mantén la zona lesionada elevada por encima del nivel del corazón. Además: no apliques calor en las primeras 48 horas, no masajees la zona inflamada, y consulta a un especialista si el dolor es intenso, hay deformidad visible, no puedes apoyar peso, o la inflamación no mejora después de 3 días.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Es normal que duelan las articulaciones con el cambio de clima?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Sí, es común que personas con artritis, lesiones previas o artrosis experimenten mayor dolor con cambios de temperatura, humedad o presión barométrica. Las teorías explican que: la disminución de la presión atmosférica permite que los tejidos inflamados se expandan ligeramente, presionando las terminaciones nerviosas; el frío puede hacer que el líquido sinovial se vuelva más espeso, aumentando la rigidez articular; y los cambios de humedad afectan la percepción del dolor. Recomendaciones: mantente activo con ejercicio de bajo impacto, usa ropa abrigada en días fríos, aplica calor local antes de actividad física, mantén un peso saludable, y considera suplementos como omega-3 o glucosamina bajo supervisión médica.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>¿Qué es la osteoporosis y cómo se previene?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>La osteoporosis es una enfermedad que debilita los huesos, haciéndolos frágiles y más propensos a fracturas. Ocurre cuando el cuerpo pierde demasiado hueso, produce muy poco hueso nuevo, o ambas cosas. Prevención: <strong>Nutrición</strong> - Consume suficiente calcio (lácteos, vegetales verdes) y vitamina D (pescado, exposición solar moderada). <strong>Ejercicio</strong> - Realiza actividades con peso como caminar, correr o entrenamiento de fuerza que estimulan la formación ósea. <strong>Evita</strong> - Tabaco y exceso de alcohol que debilitan los huesos. <strong>Revisiones</strong> - Mujeres postmenopáusicas y mayores de 65 años deben hacerse densitometrías óseas periódicas. <strong>Medicación</strong> - En casos de riesgo alto, existen medicamentos que fortalecen el hueso.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3>Dirección</h3>
+                        <p>Av. Principal de la Salud #123<br>Colonia Médica, Ciudad<br>Código Postal 12345</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>Teléfonos</h3>
+                        <p>Consultorio: (555) 123-4567<br>Urgencias: (555) 987-6543<br>WhatsApp: (555) 456-7890</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>Email</h3>
+                        <p>citas@traumacare.com<br>info@traumacare.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3>Horario de Atención</h3>
+                        <p>Lunes a Viernes: 9:00 AM - 7:00 PM<br>Sábados: 9:00 AM - 2:00 PM<br>Domingos: Cerrado</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Servicio de Interés</label>
+                        <input type="text" id="service" name="service" placeholder="Ej: Consulta general, Lesión deportiva, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" name="message" placeholder="Describe tus síntomas o la razón de tu consulta..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Solicitar Cita</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dr. TraumaCare</h3>
+                <p>Centro especializado en traumatología y ortopedia comprometido con tu salud y bienestar. Más de 15 años brindando atención de excelencia.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="X" class="x-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <p><a href="#servicios">Traumatología Deportiva</a></p>
+                <p><a href="#servicios">Cirugía Ortopédica</a></p>
+                <p><a href="#servicios">Rehabilitación Física</a></p>
+                <p><a href="#servicios">Medicina Regenerativa</a></p>
+                <p><a href="#servicios">Ortopedia Pediátrica</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <p><a href="#inicio">Inicio</a></p>
+                <p><a href="#nosotros">Nosotros</a></p>
+                <p><a href="#faq">Preguntas Frecuentes</a></p>
+                <p><a href="#contacto">Agendar Cita</a></p>
+                <p><a href="#">Aviso de Privacidad</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Emergencias</h3>
+                <p>Para casos de urgencia las 24 horas:</p>
+                <p><i class="fas fa-phone" style="margin-right: 0.5rem;"></i>(555) 987-6543</p>
+                <p style="margin-top: 1rem;">Contamos con servicio de urgencias traumatológicas todos los días del año.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Dr. TraumaCare - Centro de Traumatología y Ortopedia. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menú hamburguesa para móviles
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Cerrar otros items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                // Toggle del item actual
+                item.classList.toggle('active');
+            });
+        });
+
+        // Formulario de contacto
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aquí iría el código para enviar el formulario
+            alert('¡Gracias por tu mensaje! Nos pondremos en contacto contigo pronto para confirmar tu cita.');
+            this.reset();
+        });
+
+        // Efecto de scroll en el header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.2)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Animación de entrada al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animar
+        document.querySelectorAll('.service-card, .feature-card, .faq-item').forEach((el) => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(20px)";
+            el.style.transition = "all 0.6s ease";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
